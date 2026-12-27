@@ -10,13 +10,15 @@ Aplicación web de gestión de tareas. Primera versión frontend, modular y sin 
 ## Ejecutar en Linux Mint
 1. Descomprime `TASKMASTER.zip`.
 2. Abre una terminal dentro de la carpeta `TASKMASTER`.
-3. Ejecuta:
+3. Ejecuta el iniciador:
 
    ```bash
-   python3 -m http.server 8000
+   ./iniciar.sh
    ```
 
-4. Abre `http://localhost:8000` en el navegador.
+4. El iniciador abrirá el navegador. Para detener el servidor, vuelve a la terminal y presiona `Ctrl+C`.
+
+Si el archivo no tiene permiso de ejecución, ejecuta `bash iniciar.sh`.
 
 No abras `index.html` directamente con `file://`: los módulos JavaScript ES necesitan servirse mediante HTTP.
 
