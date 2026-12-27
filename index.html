@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TASKMASTER: organiza tus tareas y mejora tu productividad.">
+  <meta name="theme-color" content="#101827">
+  <title>TASKMASTER | Gestión de tareas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./src/styles.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="TASKMASTER inicio">
+        <span class="brand-mark">T</span><span>TASK<span class="brand-light">MASTER</span></span>
+      </a>
+      <div class="workspace-label">ESPACIO DE TRABAJO</div>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <button class="nav-item active" type="button" data-view="all"><span>▦</span> Todas las tareas</button>
+        <button class="nav-item" type="button" data-view="today"><span>◷</span> Para hoy</button>
+        <button class="nav-item" type="button" data-view="upcoming"><span>▤</span> Próximas</button>
+        <button class="nav-item" type="button" data-view="completed"><span>✓</span> Completadas</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <span class="note-icon">✦</span>
+          <strong>Un paso a la vez.</strong>
+          <p>La productividad empieza con claridad.</p>
+        </div>
+        <div class="sidebar-footer">TASKMASTER <span>v1.0.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">TU CENTRO DE PRODUCTIVIDAD</div>
+          <h1 id="page-title">Todas las tareas</h1>
+        </div>
+        <button class="primary-button" id="add-task-button" type="button"><span>＋</span> Nueva tarea</button>
+      </header>
+
+      <section class="welcome-row">
+        <div>
+          <p class="welcome-title">Haz que hoy cuente.</p>
+          <p class="welcome-subtitle" id="today-label">Organiza tus prioridades y avanza.</p>
+        </div>
+        <div class="date-chip"><span>◷</span><span id="date-chip"></span></div>
+      </section>
+
+      <section class="stats-grid" aria-label="Resumen de tareas">
+        <article class="stat-card">
+          <div class="stat-top"><span>Total de tareas</span><span class="stat-icon blue">▦</span></div>
+          <div class="stat-value" id="stat-total">0</div><div class="stat-foot">Registradas en tu espacio</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Pendientes</span><span class="stat-icon amber">◷</span></div>
+          <div class="stat-value" id="stat-pending">0</div><div class="stat-foot">Esperando tu atención</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>En progreso</span><span class="stat-icon violet">↗</span></div>
+          <div class="stat-value" id="stat-progress">0</div><div class="stat-foot">En las que estás trabajando</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Completadas</span><span class="stat-icon green">✓</span></div>
+          <div class="stat-value" id="stat-completed">0</div><div class="stat-foot">Objetivos alcanzados</div>
+        </article>
+      </section>
+
+      <section class="task-panel">
+        <div class="panel-heading">
+          <div><h2>Tu tablero</h2><p>Administra y prioriza tus actividades.</p></div>
+          <div class="completion-indicator"><span id="completion-rate">0%</span><span>completado</span></div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="toolbar">
+          <label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Buscar tareas..." aria-label="Buscar tareas"></label>
+          <div class="filter-controls">
+            <select id="status-filter" aria-label="Filtrar por estado">
+              <option value="all">Todos los estados</option><option value="pending">Pendiente</option><option value="in-progress">En progreso</option><option value="completed">Completada</option>
+            </select>
+            <select id="priority-filter" aria-label="Filtrar por prioridad">
+              <option value="all">Todas las prioridades</option><option value="high">Alta</option><option value="medium">Media</option><option value="low">Baja</option>
+            </select>
+          </div>
+        </div>
+        <div class="task-list" id="task-list" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state">
+          <div class="empty-illustration">✓</div>
+          <h3>No hay tareas por aquí</h3>
+          <p>Crea una tarea o cambia los filtros para ver tus actividades.</p>
+          <button class="text-button" id="empty-add-button" type="button">＋ Crear primera tarea</button>
+        </div>
+        <div class="panel-footer"><span id="visible-count">0 tareas</span><span>Los cambios se guardan automáticamente</span></div>
+      </section>
+      <footer class="app-footer">Diseñado para avanzar con intención. <span>TASKMASTER © 2027</span></footer>
+    </main>
+  </div>
+
+  <dialog class="task-dialog" id="task-dialog" aria-labelledby="dialog-title">
+    <form id="task-form" method="dialog">
+      <div class="dialog-header"><div><div class="eyebrow">GESTIÓN DE ACTIVIDADES</div><h2 id="dialog-title">Nueva tarea</h2></div><button class="icon-button" id="close-dialog" type="button" aria-label="Cerrar">×</button></div>
+      <input type="hidden" id="task-id">
+      <label class="field-label" for="task-title">Título <span>*</span></label>
+      <input class="field-input" id="task-title" name="title" maxlength="100" required placeholder="Ej. Preparar presentación del proyecto">
+      <label class="field-label" for="task-description">Descripción</label>
+      <textarea class="field-input" id="task-description" name="description" rows="3" maxlength="500" placeholder="Agrega detalles para recordar qué debes hacer..."></textarea>
+      <div class="field-grid">
+        <div><label class="field-label" for="task-priority">Prioridad</label><select class="field-input" id="task-priority"><option value="medium">Media</option><option value="high">Alta</option><option value="low">Baja</option></select></div>
+        <div><label class="field-label" for="task-status">Estado</label><select class="field-input" id="task-status"><option value="pending">Pendiente</option><option value="in-progress">En progreso</option><option value="completed">Completada</option></select></div>
+      </div>
+      <label class="field-label" for="task-due-date">Fecha límite</label>
+      <input class="field-input" id="task-due-date" type="date">
+      <div class="form-error" id="form-error" role="alert"></div>
+      <div class="dialog-actions"><button class="secondary-button" id="cancel-dialog" type="button">Cancelar</button><button class="primary-button" type="submit">Guardar tarea</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
